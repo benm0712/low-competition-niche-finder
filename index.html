@@ -42,19 +42,20 @@
 <body>
 <div class="wrap">
   <h1>🎯 Unique Website Tool Niche Finder</h1>
-  <p class="sub">Niches you can build a <strong>website tool</strong> for — <strong>unique, not common</strong>, with <strong>high search volume</strong> and low competition. Every niche here works <strong>without any API</strong> and is <strong>not an AI tool</strong>: just formulas, tables, and logic that run in the browser. The list <strong>updates automatically every 5 minutes</strong>, and each previous list is moved to the separate <strong>Old niches</strong> archive below.</p>
+  <p class="sub">Niches you can build a <strong>website tool</strong> for — <strong>unique, not common</strong>, with <strong>high search volume</strong> and low competition, including niches with <strong>100,000+ monthly searches</strong>. Every niche here works <strong>without any API</strong> and is <strong>not an AI tool</strong>: just formulas, tables, and logic that run in the browser. The list <strong>updates automatically every 5 minutes</strong>, and each previous list is moved to the separate <strong>Old niches</strong> archive below.</p>
 
   <section class="card">
     <div class="controls">
       <div><label for="search">Search niches</label><input id="search" placeholder="e.g. calculator, pets, home…"></div>
       <div><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div>
-      <div><label for="minVolume">Min. monthly searches: <span id="minVolumeLabel"></span></label><input id="minVolume" type="range" min="0" max="100000" step="5000" value="10000"></div>
+      <div><label for="minVolume">Min. monthly searches: <span id="minVolumeLabel"></span></label><input id="minVolume" type="range" min="0" max="500000" step="10000" value="10000"></div>
       <div><label for="maxCompetition">Max. competition: <span id="maxCompetitionLabel"></span></label><input id="maxCompetition" type="range" min="10" max="100" step="5" value="60"></div>
     </div>
     <div class="actions">
       <button id="updateBtn">↻ Update list</button>
       <button class="secondary" id="exportBtn">Export CSV</button>
       <button class="secondary" id="resetBtn">Reset list</button>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--text);margin:0"><input id="only100k" type="checkbox" style="width:auto"> Only 100,000+ volume</label>
       <span class="status" id="status"></span>
       <span class="status">Next auto-update in <strong id="countdown">5:00</strong></span>
     </div>
@@ -143,6 +144,41 @@ const STARTER = [
   ["Lawn fertilizer calculator","Home & Garden",33100,31,18,85,"Lawn size + NPK bag → pounds of fertilizer to spread"]
 ].map(([name,category,volume,competition,trend,unique,idea],i)=>({id:"s"+i,name,category,volume,competition,trend,unique,idea,custom:false}));
 
+// 100,000+ monthly volume, low-competition website-tool niches (no API, not AI).
+const HIGH_VOLUME = [
+  ["CPS click speed test","Gaming Tools",450000,48,26,84,"Click as fast as you can in 1/5/10 seconds → clicks per second + rank"],
+  ["Free Fire stylish name generator","Gaming Tools",368000,44,31,88,"Type a name → stylish symbols/fonts to copy into the game"],
+  ["Reaction time test","Gaming Tools",301000,42,24,82,"Wait for green, click fast → reaction time in ms + percentile"],
+  ["Typing speed test","Productivity",368000,50,15,72,"Timed typing paragraph → WPM and accuracy"],
+  ["Age calculator in days and seconds","Calculators",301000,45,14,76,"Birthdate → age in years, months, days, hours, seconds"],
+  ["Days until countdown calculator","Calculators",246000,40,18,80,"Pick a date/event → live days-hours-minutes countdown"],
+  ["Love calculator by name","Fun Tools",246000,38,16,83,"Two names → fun compatibility % with shareable result"],
+  ["QR code generator","Tech Tools",450000,52,20,70,"Text/URL → QR code image to download (browser library, no API)"],
+  ["Password generator","Tech Tools",368000,49,17,71,"Length + options → strong random passwords, generated locally"],
+  ["Word counter with reading time","Productivity",301000,46,13,74,"Paste text → words, characters, sentences, reading/speaking time"],
+  ["EMI loan calculator","Finance",450000,51,19,69,"Loan amount, rate, tenure → monthly EMI + amortization table"],
+  ["SIP calculator","Finance",301000,43,28,78,"Monthly investment + return → future value and gains chart"],
+  ["GST calculator","Finance",246000,39,22,81,"Amount + GST rate → add/remove tax, CGST/SGST split"],
+  ["Percentage increase calculator","Calculators",201000,41,12,75,"Old vs new value → % increase/decrease with formula"],
+  ["Grade calculator","Education",246000,44,15,73,"Assignments + weights → current grade and needed final score"],
+  ["GPA calculator","Education",201000,42,14,74,"Subjects + credits → semester and cumulative GPA"],
+  ["BMI calculator with healthy weight range","Health & Family",450000,53,13,68,"Height + weight → BMI, category, healthy weight range"],
+  ["Calorie deficit calculator","Health & Family",201000,40,25,79,"Stats + goal → TDEE, deficit calories, weeks to goal"],
+  ["Cups to grams converter by ingredient","Food",165000,36,20,86,"Ingredient + cups → grams (flour, sugar, butter tables)"],
+  ["Keyboard tester","Tech Tools",165000,37,21,85,"Press keys → visual keyboard lights up, detects faulty keys"],
+  ["Screen dead pixel test","Tech Tools",135000,34,18,87,"Full-screen colors → spot dead/stuck pixels"],
+  ["Microphone test online","Tech Tools",165000,39,19,82,"Browser mic permission → live level meter and playback"],
+  ["Metronome online","Music",201000,41,16,76,"BPM slider + tap tempo → click track with WebAudio"],
+  ["Tone generator","Music",135000,35,17,86,"Frequency slider → pure tone playback for speaker/hearing tests"],
+  ["Aspect ratio calculator","Converters",165000,38,15,83,"Width/height → ratio, scaled dimensions for video/images"],
+  ["Subnet calculator","Tech Tools",135000,36,14,84,"IP + CIDR → network, broadcast, usable hosts"],
+  ["Zodiac sign calculator by birthdate","Fun Tools",165000,37,15,82,"Birthdate → zodiac, Chinese zodiac, birthstone, lucky number"],
+  ["Random name picker wheel","Fun Tools",201000,42,23,78,"Enter names → spinning wheel picks a winner"],
+  ["Fancy text generator","Fun Tools",246000,43,21,77,"Type text → copy-paste stylish unicode fonts for bios"],
+  ["Image compressor in browser","Tech Tools",301000,47,24,73,"Upload image → resize/compress with canvas, download — no upload to server"]
+].map(([name,category,volume,competition,trend,unique,idea],i)=>({id:"h"+i,name,category,volume,competition,trend,unique,idea,custom:false}));
+STARTER.push(...HIGH_VOLUME);
+
 // More unique no-API, non-AI website-tool niches rotated in on each update (every 5 minutes).
 const EXTRA_POOL = [
   ["Topsoil calculator","Home & DIY",33100,30,15,84,"Area + depth → cubic yards / bags of topsoil"],
@@ -167,9 +203,33 @@ const EXTRA_POOL = [
   ["Gear ratio calculator","Transport",22200,25,12,90,"Ring/pinion teeth + tire size → RPM at speed"]
 ].map(([name,category,volume,competition,trend,unique,idea],i)=>({id:"x"+i,name,category,volume,competition,trend,unique,idea,custom:false}));
 
+// More 100,000+ volume niches rotated in on updates.
+EXTRA_POOL.push(...[
+  ["Spacebar counter test","Gaming Tools",165000,36,27,86,"Press spacebar fast → count and speed rank"],
+  ["Aim trainer online","Gaming Tools",201000,43,29,80,"Click targets as they appear → accuracy and speed score"],
+  ["Stopwatch and timer online","Productivity",368000,48,12,70,"Full-screen stopwatch, countdown, lap times"],
+  ["Pomodoro timer online","Productivity",246000,44,20,74,"25/5 focus timer with tasks and session counter"],
+  ["Case converter text tool","Productivity",165000,38,13,82,"Text → UPPER, lower, Title, Sentence, aLtErNaTiNg case"],
+  ["JSON formatter and validator","Tech Tools",201000,42,16,76,"Paste JSON → pretty-print, validate, minify locally"],
+  ["Base64 encode decode","Tech Tools",165000,39,12,79,"Text/file ↔ Base64 in the browser"],
+  ["Color picker from image","Tech Tools",135000,35,18,85,"Upload image → click any pixel for HEX/RGB"],
+  ["Hex to RGB converter","Converters",135000,34,11,84,"HEX ↔ RGB ↔ HSL with live color preview"],
+  ["Download time calculator","Tech Tools",110000,33,19,87,"File size + speed → download/upload time"],
+  ["Fuel cost calculator for trips","Transport",135000,36,17,83,"Distance + mileage + fuel price → trip fuel cost"],
+  ["Compound interest calculator","Finance",246000,45,15,72,"Principal + rate + years → growth table and chart"],
+  ["Tip calculator with bill split","Finance",165000,38,12,80,"Bill + tip % + people → tip and per-person total"],
+  ["Ovulation calculator","Health & Family",201000,41,14,75,"Cycle dates → fertile window calendar"],
+  ["Period calculator","Health & Family",165000,39,16,77,"Last period + cycle length → next period dates"],
+  ["Username generator for gaming","Gaming Tools",135000,35,25,85,"Style + keyword → cool usernames to copy"],
+  ["Hashtag generator for Instagram","Fun Tools",165000,40,18,78,"Topic → ready hashtag sets from built-in lists"],
+  ["Signature generator","Tech Tools",110000,33,20,86,"Type or draw → signature PNG download"],
+  ["Certificate maker","Tech Tools",110000,34,19,85,"Name + course → printable certificate design"],
+  ["Invoice generator","Business",165000,41,21,76,"Fill items → printable/PDF invoice, no signup"]
+].map(([name,category,volume,competition,trend,unique,idea],i)=>({id:"xh"+i,name,category,volume,competition,trend,unique,idea,custom:false})));
+
 const UPDATE_INTERVAL_SECONDS = 5 * 60; // update niches every 5 minutes
 let secondsUntilUpdate = UPDATE_INTERVAL_SECONDS;
-let poolIndex = +(localStorage.getItem("niche-finder-pool-index-v2") || 0);
+let poolIndex = +(localStorage.getItem("niche-finder-pool-index-v3") || 0);
 
 let niches = load();
 // Old niches are stored separately from the current list.
@@ -186,12 +246,12 @@ function saveArchive(){
 }
 function load(){
   try{
-    const saved = JSON.parse(localStorage.getItem("niche-finder-v2"));
+    const saved = JSON.parse(localStorage.getItem("niche-finder-v3"));
     if(Array.isArray(saved) && saved.length) return saved;
   }catch(e){}
   return [...STARTER];
 }
-function save(){ localStorage.setItem("niche-finder-v2", JSON.stringify(niches)); }
+function save(){ localStorage.setItem("niche-finder-v3", JSON.stringify(niches)); }
 
 function opportunity(n){
   const volumeScore = Math.max(0, Math.min(50, (Math.log10(Math.max(n.volume,1)) - 2) / 4 * 50));
@@ -210,7 +270,8 @@ function currentFilters(){
     q: document.getElementById("search").value.trim().toLowerCase(),
     category: document.getElementById("category").value,
     minVolume: +document.getElementById("minVolume").value,
-    maxCompetition: +document.getElementById("maxCompetition").value
+    maxCompetition: +document.getElementById("maxCompetition").value,
+    only100k: document.getElementById("only100k").checked
   };
 }
 function ranked(){
@@ -218,6 +279,7 @@ function ranked(){
   return niches
     .map(n => ({...n, score: opportunity(n)}))
     .filter(n => n.volume >= f.minVolume && n.competition <= f.maxCompetition)
+    .filter(n => !f.only100k || n.volume >= 100000)
     .filter(n => !f.category || n.category === f.category)
     .filter(n => !f.q || (n.name+" "+n.category+" "+(n.idea||"")).toLowerCase().includes(f.q))
     .sort((a,b) => b.score - a.score || b.volume - a.volume);
@@ -231,7 +293,7 @@ function render(message){
       <td>${i+1}</td>
       <td><strong>${escapeHtml(n.name)}</strong>${n.custom ? ' <span class="badge low">yours</span>' : ''}
         <div class="idea">${escapeHtml(n.idea || "Build a simple calculator/converter website for this niche.")}</div>
-        <span class="badge tag">No API</span><span class="badge tag">Not AI</span><span class="badge tag">Website tool</span></td>
+        <span class="badge tag">No API</span><span class="badge tag">Not AI</span><span class="badge tag">Website tool</span>${n.volume >= 100000 ? '<span class="badge low">100,000+ volume</span>' : ''}</td>
       <td>${escapeHtml(n.category)}</td>
       <td>${n.volume.toLocaleString()}</td>
       <td>${competitionBadge(n.competition)}</td>
@@ -272,7 +334,7 @@ function updateList(source){
       added++;
     }
   }
-  localStorage.setItem("niche-finder-pool-index-v2", String(poolIndex));
+  localStorage.setItem("niche-finder-pool-index-v3", String(poolIndex));
   save();
   secondsUntilUpdate = UPDATE_INTERVAL_SECONDS;
   refreshCategories();
@@ -307,7 +369,7 @@ function refreshCategories(){
     cats.map(c=>`<option ${c===current?"selected":""}>${escapeHtml(c)}</option>`).join("");
 }
 
-["search","category","minVolume","maxCompetition"].forEach(id=>{
+["search","category","minVolume","maxCompetition","only100k"].forEach(id=>{
   document.getElementById(id).addEventListener("input", ()=>render());
 });
 document.getElementById("updateBtn").addEventListener("click", ()=>updateList("manual"));
